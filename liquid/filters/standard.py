@@ -82,26 +82,31 @@ class EmptyDrop:
     def __ne__(self, other):
         return not self.__eq__(other)
 
+    # Defining __eq__ clears the inherited __hash__, which made EmptyDrop
+    # unusable in a set or as a dict key. Every EmptyDrop is equal to every
+    # other empty value, so one constant hash is consistent with __eq__.
+    def __hash__(self):
+        return hash(EmptyDrop)
+
     def __bool__(self):
         return False
 
 
-def _get_prop(obj, prop, _raise=False):
-    """Get the property of the object, allow via getitem"""
+def _get_prop(obj, prop):
+    """Get the property of the object, allow via getitem.
+
+    A missing key, an out-of-range index or an attribute that getattr()
+    rejects all resolve to None: liquid renders them as nil rather than
+    failing the render.
+    """
     try:
         return obj[prop]
     except (TypeError, KeyError, IndexError):
         try:
             return getattr(obj, prop)
-        except AttributeError:
-            if _raise:  # pragma: no cover
-                raise
-            return None
-        except TypeError:
-            # getattr() rejects a non-string name, such as one that was only
-            # usable as a sequence index. Liquid treats this as nil.
-            if _raise:  # pragma: no cover
-                raise
+        except (AttributeError, TypeError):
+            # TypeError: getattr() rejects a non-string name, such as one that
+            # was only usable as a sequence index.
             return None
 
 
@@ -402,6 +407,14 @@ def compact(base):
     """Remove empties from a list"""
     ret = [bas for bas in base if bas]
     return ret or EmptyDrop()
+
+
+# Filters measured hot enough to be worth a native port. Late-binding makes
+# their module attribute the call path, so a compiled replacement can be
+# swapped in. Keep this list to filters the library defines itself.
+standard_filter_manager.late_bind(
+    ["strip_html", "url_encode", "where", "liquid_map", "map", "sort", "uniq"]
+)
 
 
 @standard_filter_manager.register

@@ -63,6 +63,30 @@ class FilterManager:
 
         return decorator
 
+    def late_bind(self, names: Sequence[str]) -> None:
+        """Replace the named filters with late-binding wrappers.
+
+        Use this for filters that are hot enough to be worth a native port:
+        the wrapper resolves the module attribute on every call, so replacing
+        `<module>.<name>` with a native implementation takes effect without
+        re-registering anything.
+
+        Args:
+            names: The registered filter names to late-bind.
+        """
+        from .late_bind import late_bind
+
+        # Aliases ("map" and "liquid_map") point at one function. Wrap once per
+        # underlying function so the aliases keep sharing a single wrapper.
+        wrapped = {}
+        for name in names:
+            filt = self.filters.get(name)
+            if filt is None or getattr(filt, "__liquid_late_bind__", None):
+                continue
+            if id(filt) not in wrapped:
+                wrapped[id(filt)] = late_bind(filt)
+            self.filters[name] = wrapped[id(filt)]
+
     def update_to_env(
         self, env: "Environment", overwrite: bool = True
     ) -> None:
@@ -74,7 +98,9 @@ class FilterManager:
         """
         if overwrite:
             env.filters.update(self.filters)
+            return
 
-        filters = self.filters.copy()
-        filters.update(env.filters)
-        env.filters = filters
+        # Only the filters this manager defines and the environment lacks are
+        # added; nothing is copied, so a repeated call is a no-op.
+        for name, filt in self.filters.items():
+            env.filters.setdefault(name, filt)
