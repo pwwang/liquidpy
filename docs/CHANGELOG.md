@@ -1,5 +1,19 @@
 # Change Log
 
+## 0.10.2
+
+- fix: `sandboxed=True` was ignored when `env=` was also passed, so untrusted templates rendered unsandboxed
+- fix: `truncate` returned more characters than requested when `length` was shorter than the ellipsis
+- fix: an out-of-range index in `attr`, `map` and `where` raised `IndexError` instead of rendering nil
+- feat: `Liquid.from_env()` accepts `sandboxed`
+- fix: `EmptyDrop` is hashable again
+- perf: `update_to_env()` no longer rebuilds the filter mapping on every call
+- perf: the shopify flag is detected once per `Liquid`, not once per render
+- refactor: `render()` and `render_async()` share one shopify helper
+- refactor: `_get_prop()` drops the unused `_raise` argument
+- feat: hot filters are late-bound, so the module attribute is the call path
+- docs: point the Change log nav entry at `CHANGELOG.md`
+
 ## 0.10.1
 
 - fix: align Shopify mode with Golden Liquid semantics (#64)
