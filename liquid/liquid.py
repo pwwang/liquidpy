@@ -50,7 +50,7 @@ class Liquid:
             configurations for extensions
     """
 
-    __slots__ = ("env", "template")
+    __slots__ = ("env", "template", "_shopify")
 
     def __init__(
         self,
@@ -107,12 +107,18 @@ class Liquid:
         else:
             loader = fsloader
 
-        if sandboxed:
+        if env is not None:
+            # Overlay shares the parent's globals and filters. The sandbox must
+            # be applied afterwards: overlay() keeps the parent's class, so
+            # building a SandboxedEnvironment first would be discarded here and
+            # `sandboxed=True` would be silently ignored.
+            self.env = env.overlay(**env_args, loader=loader)
+            if sandboxed and not isinstance(self.env, SandboxedEnvironment):
+                self.env.__class__ = SandboxedEnvironment
+        elif sandboxed:
             self.env = SandboxedEnvironment(**env_args, loader=loader)
         else:
             self.env = Environment(**env_args, loader=loader)
-        if env is not None:
-            self.env = env.overlay(**env_args, loader=loader)
 
         self.env.extend(**ext_conf)
         self.env.globals.update(SHARED_GLOBALS)
@@ -206,43 +212,48 @@ class Liquid:
         else:
             self.template = self.env.from_string(str(template))
 
+        # Detected once here; a render must not rescan the extension table.
+        from .exts.shopify import LiquidShopifyExtension
+
+        self._shopify = any(
+            isinstance(extension, LiquidShopifyExtension)
+            for extension in self.env.extensions.values()
+        )
+
+    def _shopify_args(self, args, kwargs):
+        """Convert the render context for shopify mode (no-op otherwise)."""
+        if not self._shopify:
+            return args, kwargs
+        from .exts.shopify import shopify_context
+
+        return (
+            tuple(shopify_context(arg) for arg in args),
+            {key: shopify_context(value) for key, value in kwargs.items()},
+        )
+
     def render(self, *args, **kwargs) -> Any:
         """Render the template.
 
         You can either pass the values using `tpl.render(a=1)` or
         `tpl.render({'a': 1})`
         """
-        from .exts.shopify import CARRIAGE_RETURN, LiquidShopifyExtension
-        is_shopify = any(
-            isinstance(extension, LiquidShopifyExtension)
-            for extension in self.env.extensions.values()
-        )
-        if is_shopify:
-            from .exts.shopify import shopify_context
-
-            args = tuple(shopify_context(arg) for arg in args)
-            kwargs = {key: shopify_context(value) for key, value in kwargs.items()}
+        args, kwargs = self._shopify_args(args, kwargs)
         out = self.template.render(*args, **kwargs)
-        if is_shopify:
-            out = out.replace(CARRIAGE_RETURN, "\r")
-        return out
+        return self._restore_carriage_returns(out)
 
     async def render_async(self, *args, **kwargs) -> Any:
         """Asynchronously render the template"""
-        from .exts.shopify import CARRIAGE_RETURN, LiquidShopifyExtension
-        is_shopify = any(
-            isinstance(extension, LiquidShopifyExtension)
-            for extension in self.env.extensions.values()
-        )
-        if is_shopify:
-            from .exts.shopify import shopify_context
-
-            args = tuple(shopify_context(arg) for arg in args)
-            kwargs = {key: shopify_context(value) for key, value in kwargs.items()}
+        args, kwargs = self._shopify_args(args, kwargs)
         out = await self.template.render_async(*args, **kwargs)
-        if is_shopify:
-            out = out.replace(CARRIAGE_RETURN, "\r")
-        return out
+        return self._restore_carriage_returns(out)
+
+    def _restore_carriage_returns(self, out):
+        """Put real CRs back; shopify mode encodes them to survive parsing."""
+        if not self._shopify:
+            return out
+        from .exts.shopify import CARRIAGE_RETURN
+
+        return out.replace(CARRIAGE_RETURN, "\r")
 
     @classmethod
     def from_env(
@@ -253,6 +264,7 @@ class Liquid:
         filter_with_colon: Optional[bool] = None,
         filters_as_globals: Optional[bool] = None,
         mode: Optional[str] = None,
+        sandboxed: Optional[bool] = False,
     ) -> "Liquid":
         """Initiate a template from a jinja environment
 
@@ -276,6 +288,8 @@ class Liquid:
                 - standard: Most compatibility with the standard liquid engine
                 - wild: The liquid- and jinja-compatible mode
                 - jekyll: The jekyll-compatible mode
+            sandboxed: Whether to render in a sandboxed environment. Use this
+                for untrusted templates.
 
         @Returns:
             A `Liquid` object
@@ -287,4 +301,5 @@ class Liquid:
             filter_with_colon=filter_with_colon,
             filters_as_globals=filters_as_globals,
             mode=mode,
+            sandboxed=sandboxed,
         )

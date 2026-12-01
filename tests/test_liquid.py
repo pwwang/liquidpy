@@ -1,4 +1,5 @@
 from jinja2.environment import Environment
+from jinja2.sandbox import SandboxedEnvironment
 from jinja2.loaders import FileSystemLoader
 from jinja2.exceptions import SecurityError
 from liquid.liquid import Liquid
@@ -59,3 +60,23 @@ def test_async_render(set_default_standard):
         run = loop.run_until_complete
 
     assert run(tpl.render_async(a=1)) == "1"
+
+
+def test_sandboxed_env_with_existing_env(set_default_standard):
+    # `sandboxed` used to be discarded whenever `env` was also given: the
+    # overlay kept the parent's plain Environment class.
+    payload = '{{ lipsum.__globals__["os"].popen("touch /tmp/marker").read() }}'
+    env = Environment()
+    tpl = Liquid(payload, from_file=False, env=env, sandboxed=True)
+    assert isinstance(tpl.env, SandboxedEnvironment)
+    with pytest.raises(SecurityError):
+        tpl.render()
+    # The caller's environment must not be mutated into a sandbox.
+    assert type(env) is Environment
+
+
+def test_sandboxed_env_shares_parent_globals(set_default_standard):
+    env = Environment()
+    env.globals["tag"] = "PARENT"
+    tpl = Liquid("{{ tag }}", from_file=False, env=env, sandboxed=True)
+    assert tpl.render() == "PARENT"
