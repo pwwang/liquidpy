@@ -412,3 +412,20 @@ def test_liquid_map(set_default_standard):
     assert Liquid('{{x | liquid_map: "y" | last}}').render(
         x=[namedtuple("X", "y")(2)]
     ) == "2"
+
+
+def test_truncate_shorter_than_ellipsis(set_default_standard):
+    # A negative stop used to slice from the end of the string, so the result
+    # could be longer than the requested length.
+    assert Liquid('{{ "hello world" | truncate: 2 }}').render() == "..."
+    assert Liquid('{{ "hello world" | truncate: 3 }}').render() == "..."
+    assert Liquid('{{ "hello world" | truncate: 5 }}').render() == "he..."
+    assert len(Liquid('{{ "hello world" | truncate: 2 }}').render()) <= 3
+
+
+def test_attr_out_of_range_index(set_default_standard):
+    # An out-of-range sequence index used to escape as IndexError, and a
+    # non-string key then escaped from getattr() as TypeError.
+    assert Liquid("{{ xs | attr: 5 }}").render(xs=[1, 2]) == "None"
+    assert Liquid("{{ xs | attr: 1 }}").render(xs=[1, 2]) == "2"
+    assert Liquid("{{ xs | liquid_map: 5 }}").render(xs=[1, 2]) == "[None, None]"

@@ -107,12 +107,18 @@ class Liquid:
         else:
             loader = fsloader
 
-        if sandboxed:
+        if env is not None:
+            # Overlay shares the parent's globals and filters. The sandbox must
+            # be applied afterwards: overlay() keeps the parent's class, so
+            # building a SandboxedEnvironment first would be discarded here and
+            # `sandboxed=True` would be silently ignored.
+            self.env = env.overlay(**env_args, loader=loader)
+            if sandboxed and not isinstance(self.env, SandboxedEnvironment):
+                self.env.__class__ = SandboxedEnvironment
+        elif sandboxed:
             self.env = SandboxedEnvironment(**env_args, loader=loader)
         else:
             self.env = Environment(**env_args, loader=loader)
-        if env is not None:
-            self.env = env.overlay(**env_args, loader=loader)
 
         self.env.extend(**ext_conf)
         self.env.globals.update(SHARED_GLOBALS)

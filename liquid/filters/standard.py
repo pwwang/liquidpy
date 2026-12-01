@@ -90,10 +90,16 @@ def _get_prop(obj, prop, _raise=False):
     """Get the property of the object, allow via getitem"""
     try:
         return obj[prop]
-    except (TypeError, KeyError):
+    except (TypeError, KeyError, IndexError):
         try:
             return getattr(obj, prop)
         except AttributeError:
+            if _raise:  # pragma: no cover
+                raise
+            return None
+        except TypeError:
+            # getattr() rejects a non-string name, such as one that was only
+            # usable as a sequence index. Liquid treats this as nil.
             if _raise:  # pragma: no cover
                 raise
             return None
@@ -299,7 +305,10 @@ def truncate(base, length, ellipsis="..."):
     if length >= lenbase:
         return base
 
-    return base[: length - len(ellipsis)] + ellipsis
+    # A negative stop would slice from the end of the string (Python slicing),
+    # making the result longer than `length`. Clamp it, as liquid does.
+    keep = max(0, length - len(ellipsis))
+    return base[:keep] + ellipsis
 
 
 @standard_filter_manager.register
