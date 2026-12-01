@@ -31,5 +31,5 @@ nav:
     - 'Compatibility with jekyll liquid': 'jekyll.md'
     - 'Compatibility with shopify-extended liquid': 'shopify.md'
     - 'Wild mode': 'wild.md'
-    - 'Change log': 'changelog.md'
+    - 'Change log': 'CHANGELOG.md'
     - 'API': 'mkapi/api/liquid'
