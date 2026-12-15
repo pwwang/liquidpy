@@ -1,0 +1,283 @@
+{
+ "repo": "liquidpy",
+ "suite": {
+  "rc": 0,
+  "wall_s": 2.73,
+  "tail": "............................................                             [100%]\n============================= slowest 5 durations ==============================\n0.14s call     tests/property/test_property_fixes.py::test_wild_liquid_map_alias\n0.14s call     tests/property/test_property_fixes.py::test_filter_colon_state_reset\n0.13s call     tests/property/test_property_fixes.py::test_shopify_collection_filter_semantics\n0.12s call     tests/property/test_property_fixes.py::test_standard_syntax_compatibility\n0.12s call     tests/property/test_property_fixes.py::test_sandboxed_env_overlay\n44 passed in 2.54s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_sandboxed_env_overlay",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.4,
+   "tail": ".environment.Environment object at 0x728ede085d60> = <liquid.liquid.Liquid object at 0x728ede085c10>.env\nE   Falsifying example: test_sandboxed_env_overlay(\nE       # The test always failed when commented parts were varied together.\nE       payload='',  # or any other generated value\nE       value=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_sandboxed_env_overlay - as...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.09s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_truncate_clamps_prefix",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "E     + 00\nE   Falsifying example: test_truncate_clamps_prefix(\nE       base='00',\nE       n=0,\nE       ellipsis='0',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_truncate_clamps_prefix - A...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_get_prop_nil_propagation",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 22.4,
+   "tail": "E       keys=['_'],  # or any other generated value\nE       missing='_',  # or any other generated value\nE       rows=[],  # or any other generated value\nE       rowidx=0,  # or any other generated value\nE       target=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_get_prop_nil_propagation\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 18.79s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_empty_drop_hash_contract",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E   TypeError: unhashable type: 'EmptyDrop'\nE   Falsifying example: test_empty_drop_hash_contract(\nE       # The test always failed when commented parts were varied together.\nE       obj=None,  # or any other generated value\nE       count=1,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_empty_drop_hash_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.71s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_filter_manager_update_to_env_stability",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.7,
+   "tail": "} = <jinja2.environment.Environment object at 0x7d5954b6d070>.filters\nE   Falsifying example: test_filter_manager_update_to_env_stability(\nE       # The test always failed when commented parts were varied together.\nE       names=['a'],  # or any other generated value\nE       overwrite=False,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_filter_manager_update_to_env_stability\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.46s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_hot_filters_late_bind_swap_and_alias",
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.0,
+   "tail": "e = getattr(<function strip_html at 0x7733409dddc0>, '__liquid_late_bind__', None)\nE   Falsifying example: test_hot_filters_late_bind_swap_and_alias(\nE       # The test always failed when commented parts were varied together.\nE       body='',  # or any other generated value\nE       marker='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_hot_filters_late_bind_swap_and_alias\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.78s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_value_equality_and_contains",
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.7,
+   "tail": "E       b=None,  # or any other generated value\nE       container=None,  # or any other generated value\nE       value=None,  # or any other generated value\nE       ma=None,  # or any other generated value\nE       mb=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_shopify_value_equality_and_contains\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.50s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_collection_filter_semantics",
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 133.1,
+   "tail": "    |     prop='k',  # or any other generated value\n    |     val=None,  # or any other generated value\n    |     sep='',  # or any other generated value\n    |     nums=[],  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_shopify_collection_filter_semantics\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 118.45s (0:01:58)",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_numeric_filter_semantics",
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 9.4,
+   "tail": "E   Falsifying example: test_shopify_numeric_filter_semantics(\nE       # The test always failed when commented parts were varied together.\nE       base=0,  # or any other generated value\nE       precision=0,  # or any other generated value\nE       divisor=True,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_shopify_numeric_filter_semantics\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 9.03s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_string_filter_semantics",
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 11.9,
+   "tail": "E   Falsifying example: test_shopify_string_filter_semantics(\nE       # The test always failed when commented parts were varied together.\nE       text='',  # or any other generated value\nE       n=0,  # or any other generated value\nE       ellipsis='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_shopify_string_filter_semantics\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 8.49s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_hash_iteration",
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "E     ?    -\nE     + (X,X);\nE     ?   +\nE   Falsifying example: test_shopify_hash_iteration(\nE       d={'XX': None},\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_shopify_hash_iteration - A...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.64s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_indent_modifier_multiline[standard-]",
+   "pre_fix_commit": "a3a101cc1128110d9828c85dcdd2f9d070c2ae98",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.9,
+   "tail": "E   jinja2.exceptions.TemplateSyntaxError: unexpected '*'\nE   Falsifying example: test_indent_modifier_multiline(\nE       prefix='',\nE       mode='standard',\nE       lines=['_'],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_indent_modifier_multiline[standard-]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.67s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_liquid_env_argument_overlay[{{-}}]",
+   "pre_fix_commit": "c0e398deec9dc9afd156c2717daa806357a57d38",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.4,
+   "tail": "E   jinja2.exceptions.TemplateAssertionError: No filter named 'envonly'.\nE   Falsifying example: test_liquid_env_argument_overlay(\nE       start='{{',\nE       end='}}',\nE       value='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_liquid_env_argument_overlay[{{-}}]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.18s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_filter_colon_state_reset",
+   "pre_fix_commit": "74ab6be554f2d5a8ced4305280a9d3b26bef0185",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 25.1,
+   "tail": "E   Falsifying example: test_filter_colon_state_reset(\nE       # The test always failed when commented parts were varied together.\nE       data={'a': 0},  # or any other generated value\nE       x='',  # or any other generated value\nE       fb='A',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_filter_colon_state_reset\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 21.37s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_call_filter",
+   "pre_fix_commit": "dafb358a986d7c0e7eea5665ddf15e90680384df",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 7.8,
+   "tail": "E   Falsifying example: test_wild_call_filter(\nE       # The test always failed when commented parts were varied together.\nE       a=0,  # or any other generated value\nE       b=0,  # or any other generated value\nE       fn_idx=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_wild_call_filter - jinja2....\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 7.48s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_default_filter_none",
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.8,
+   "tail": "    |   + None\n    | Falsifying example: test_default_filter_none(\n    |     x=None,\n    |     fb='X',  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_default_filter_none - exce...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.53s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_attr_filter_dict_equivalence",
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 12.9,
+   "tail": "    |     prop='_',  # or any other generated value\n    |     val=0,  # or any other generated value\n    |     present=False,  # or any other generated value\n    |     suffix='x',  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_attr_filter_dict_equivalence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 12.29s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_liquid_map_alias",
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 14.4,
+   "tail": "E   Falsifying example: test_wild_liquid_map_alias(\nE       # The test always failed when commented parts were varied together.\nE       rows=[],  # or any other generated value\nE       prop='k',  # or any other generated value\nE       nums=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_wild_liquid_map_alias - ji...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 10.98s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_typecasting_filters_and_globals",
+   "pre_fix_commit": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 16.8,
+   "tail": "E   Falsifying example: test_typecasting_filters_and_globals(\nE       iv=0,\nE       fv=0,\nE       sv=0,\nE       bv=None,\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_typecasting_filters_and_globals\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 16.21s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_jekyll_filter_invariants",
+   "pre_fix_commit": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 11.5,
+   "tail": "E   Falsifying example: test_jekyll_filter_invariants(\nE       # The test always failed when commented parts were varied together.\nE       arr=[],  # or any other generated value\nE       connector='a',  # or any other generated value\nE       value=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_jekyll_filter_invariants\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 7.98s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_template_pathlib_and_absolute",
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.1,
+   "tail": "    for piece in template.split(\"/\"):\nE   AttributeError: 'PosixPath' object has no attribute 'split'\nE   Falsifying example: test_template_pathlib_and_absolute(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-377/test_template_pathlib_and_abso0'),\nE       value='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_template_pathlib_and_absolute\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.82s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_date_arithmetic",
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 18.2,
+   "tail": "E   Falsifying example: test_date_arithmetic(\nE       # The test always failed when commented parts were varied together.\nE       ts=0,  # or any other generated value\nE       k=0,  # or any other generated value\nE       fmt='%Y',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_date_arithmetic - TypeErro...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 17.87s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_filters_as_globals",
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 6.6,
+   "tail": "E   jinja2.exceptions.UndefinedError: 'downcase' is undefined\nE   Falsifying example: test_wild_filters_as_globals(\nE       # The test always failed when commented parts were varied together.\nE       s='',  # or any other generated value\nE       name='downcase',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_property_fixes.py::test_wild_filters_as_globals - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 6.36s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_standard_syntax_compatibility",
+   "pre_fix_commit": "828d67d1d70de2fe6141fca161c3eb7af3478fd1",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "    from liquid import Liquid\nliquid/__init__.py:11: in <module>\n    from .parser import LiquidParser\nliquid/parser.py:5: in <module>\n    from diot import Diot\nE   ModuleNotFoundError: No module named 'diot'\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_cycle_tag_sequence",
+   "pre_fix_commit": "c9a5e6d6acb97b3b1be2614a5f3f6352193e3ee7",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "on/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/liquidpy/tests/property/test_property_fixes.py:21: in <module>\n    import liquid.filters.standard as standard\nE   ModuleNotFoundError: No module named 'liquid.filters.standard'; 'liquid.filters' is not a package\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_nested_forloop_counters",
+   "pre_fix_commit": "2035fddf7cbf1c9438210dcdc4dcee4be7740daf",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "on/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/liquidpy/tests/property/test_property_fixes.py:21: in <module>\n    import liquid.filters.standard as standard\nE   ModuleNotFoundError: No module named 'liquid.filters.standard'; 'liquid.filters' is not a package\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_unicode_template_roundtrip",
+   "pre_fix_commit": "4bb5ba1ccb2f0feb58ed029889eb0e1d77b477a9",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "on/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/liquidpy/tests/property/test_property_fixes.py:21: in <module>\n    import liquid.filters.standard as standard\nE   ModuleNotFoundError: No module named 'liquid.filters.standard'; 'liquid.filters' is not a package\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_multiline_template_syntax",
+   "pre_fix_commit": "2a2d673251dc31b62ff97bf1256368e1dd990f98",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "on/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/liquidpy/tests/property/test_property_fixes.py:21: in <module>\n    import liquid.filters.standard as standard\nE   ModuleNotFoundError: No module named 'liquid.filters.standard'; 'liquid.filters' is not a package\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_include_extends_render",
+   "pre_fix_commit": "aa0e9afc411dfdf2d826d0355cb5c29d17709038",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "on/cpython-3.9.25-linux-x86_64-gnu/lib/python3.9/importlib/__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/liquidpy/tests/property/test_property_fixes.py:21: in <module>\n    import liquid.filters.standard as standard\nE   ModuleNotFoundError: No module named 'liquid.filters.standard'; 'liquid.filters' is not a package\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_extends_rerender_idempotent",
+   "pre_fix_commit": "b014b318ae48411f8c0af68e042eb56b83d3c7cb",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "    from .liquid import Liquid\nliquid/liquid.py:2: in <module>\n    from .config import Config, LIQUID_FILTERS_ENVNAME\nliquid/config.py:13: in <module>\n    from diot import Diot\nE   ModuleNotFoundError: No module named 'diot'\n=========================== short test summary info ============================\nERROR tests/property/test_property_fixes.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
