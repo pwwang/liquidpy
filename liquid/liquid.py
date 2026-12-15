@@ -237,15 +237,21 @@ class Liquid:
         You can either pass the values using `tpl.render(a=1)` or
         `tpl.render({'a': 1})`
         """
-        args, kwargs = self._shopify_args(args, kwargs)
+        if self._shopify:
+            args, kwargs = self._shopify_args(args, kwargs)
         out = self.template.render(*args, **kwargs)
-        return self._restore_carriage_returns(out)
+        if self._shopify:
+            out = self._restore_carriage_returns(out)
+        return out
 
     async def render_async(self, *args, **kwargs) -> Any:
         """Asynchronously render the template"""
-        args, kwargs = self._shopify_args(args, kwargs)
+        if self._shopify:
+            args, kwargs = self._shopify_args(args, kwargs)
         out = await self.template.render_async(*args, **kwargs)
-        return self._restore_carriage_returns(out)
+        if self._shopify:
+            out = self._restore_carriage_returns(out)
+        return out
 
     def _restore_carriage_returns(self, out):
         """Put real CRs back; shopify mode encodes them to survive parsing."""
