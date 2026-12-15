@@ -36,6 +36,7 @@ extra = [
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6.141.1",
     "pytest>=7",
     "pytest-cov>=4",
     "six>=1.17",
