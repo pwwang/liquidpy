@@ -2,7 +2,8 @@ Wild mode tries to introduce more flexiblities for the template. It's very arbit
 
 !!! Warning
 
-    Do not trust any templates in wild mode with `liquidpy`
+    Do not trust any templates in wild mode with `liquidpy`. Wild mode cannot
+    be combined with a sandboxed environment.
 
 Below are some features it supports.
 

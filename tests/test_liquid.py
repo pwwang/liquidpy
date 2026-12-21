@@ -1,5 +1,5 @@
 from jinja2.environment import Environment
-from jinja2.sandbox import SandboxedEnvironment
+from jinja2.sandbox import ImmutableSandboxedEnvironment, SandboxedEnvironment
 from jinja2.loaders import FileSystemLoader
 from jinja2.exceptions import SecurityError
 from liquid.liquid import Liquid
@@ -80,3 +80,75 @@ def test_sandboxed_env_shares_parent_globals(set_default_standard):
     env.globals["tag"] = "PARENT"
     tpl = Liquid("{{ tag }}", from_file=False, env=env, sandboxed=True)
     assert tpl.render() == "PARENT"
+
+
+@pytest.mark.parametrize("mode", ["standard", "jekyll", "shopify"])
+@pytest.mark.parametrize("name", ["attr", "map", "liquid_map"])
+def test_sandboxed_property_filters_block_private_attributes(mode, name):
+    expr = '"" | attr("__class__")' if name == "attr" else (
+        '[""] | ' + name + '("__class__") | first'
+    )
+    tpl = Liquid("{{ " + expr + " }}", from_file=False, mode=mode, sandboxed=True)
+    assert tpl.render() in ("", "None")
+
+
+def test_sandboxed_property_filters_use_custom_policy(set_default_standard):
+    class RestrictedSandbox(SandboxedEnvironment):
+        def is_safe_attribute(self, obj, attr, value):
+            return attr != "restricted" and super().is_safe_attribute(obj, attr, value)
+
+    class Item:
+        visible = "public"
+        restricted = "secret"
+
+    template = (
+        "{{ item | attr('visible') }}|{{ item | attr('restricted') }}|"
+        "{{ items | map('restricted') | first }}|"
+        "{{ items | where('restricted', 'secret') | bool }}|"
+        "{{ mapping | attr('_key') }}"
+    )
+    tpl = Liquid(template, env=RestrictedSandbox(), from_file=False)
+    assert tpl.render(item=Item(), items=[Item()], mapping={"_key": "value"}) == (
+        "public|None|None|False|value"
+    )
+    assert Liquid("{{ item | attr('restricted') }}", from_file=False).render(
+        item=Item()
+    ) == "secret"
+
+
+def test_shopify_property_filters_use_custom_policy(set_default_shopify):
+    class RestrictedSandbox(SandboxedEnvironment):
+        def is_safe_attribute(self, obj, attr, value):
+            return attr != "restricted" and super().is_safe_attribute(obj, attr, value)
+
+    class Item:
+        restricted = "secret"
+
+    template = (
+        "{{ items | map('restricted') | first }}|"
+        "{{ items | where('restricted', 'secret') | size }}|"
+        "{{ items | reject('restricted', 'secret') | size }}|"
+        "{{ items | join(',', 'restricted') }}|"
+        "{{ items | sort('restricted') | map('restricted') | first }}"
+    )
+    tpl = Liquid(template, env=RestrictedSandbox(), from_file=False)
+    assert tpl.render(items=[Item()]) == "|0|1|None|"
+
+
+def test_sandboxed_filters_preserve_immutable_and_format_policies(set_default_standard):
+    env = ImmutableSandboxedEnvironment()
+    tpl = Liquid(
+        "{{ items | map('append') | first }}|{{ value | attr('format')('') }}",
+        env=env,
+        from_file=False,
+    )
+    assert tpl.render(items=[[1]], value="{0.__class__}") == "None|"
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"sandboxed": True},
+    {"env": SandboxedEnvironment()},
+])
+def test_wild_mode_rejects_sandbox(kwargs):
+    with pytest.raises(ValueError, match="wild mode.*sandbox"):
+        Liquid("", from_file=False, mode="wild", **kwargs)

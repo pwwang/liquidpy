@@ -7,7 +7,7 @@ from urllib.parse import unquote_plus
 
 from jinja2 import Undefined
 
-from .standard import _get_prop
+from .standard import _get_prop, _with_environment
 from .manager import FilterManager
 
 
@@ -92,12 +92,12 @@ def liquid_contains(container, value):
         return False
 
 
-def _shopify_prop(item, prop):
+def _shopify_prop(item, prop, env=None):
     if isinstance(item, Mapping):
         return item.get(prop)
     if isinstance(item, str):
         return None
-    value = _get_prop(item, prop)
+    value = _get_prop(item, prop, env)
     return None if callable(value) else value
 
 
@@ -135,21 +135,21 @@ def round(base, precision=0):
 
 
 @shopify_filter_manager.register
-def liquid_map(base, prop):
+def liquid_map(base, prop, _env=None):
     if isinstance(base, Undefined) or base is None or isinstance(prop, Undefined):
         return []
     if isinstance(base, Mapping):
         return [base[prop]] if prop in base else []
-    return [_shopify_prop(item, prop) for item in base]
+    return [_shopify_prop(item, prop, _env) for item in base]
 
 
 @shopify_filter_manager.register("map")
-def shopify_map(base, prop):
-    return liquid_map(base, prop)
+def shopify_map(base, prop, _env=None):
+    return liquid_map(base, prop, _env)
 
 
 @shopify_filter_manager.register
-def sort(base, prop=None):
+def sort(base, prop=None, _env=None):
     if isinstance(base, str):
         return base
     if isinstance(base, Undefined) or base is None:
@@ -157,39 +157,43 @@ def sort(base, prop=None):
     try:
         if prop is None or isinstance(prop, Undefined):
             return sorted(base)
-        return sorted(base, key=lambda item: _shopify_prop(item, prop))
+        return sorted(base, key=lambda item: _shopify_prop(item, prop, _env))
     except TypeError:
         return None
 
 
 @shopify_filter_manager.register
-def where(base, prop, value=_MISSING):
+def where(base, prop, value=_MISSING, _env=None):
     if isinstance(base, Undefined) or base is None:
         return []
     if value is _MISSING or value is None or isinstance(value, Undefined):
-        return [item for item in base if _liquid_truthy(_shopify_prop(item, prop))]
-    return [item for item in base if liquid_equal(_shopify_prop(item, prop), value)]
+        return [
+            item for item in base if _liquid_truthy(_shopify_prop(item, prop, _env))
+        ]
+    return [
+        item for item in base if liquid_equal(_shopify_prop(item, prop, _env), value)
+    ]
 
 
 @shopify_filter_manager.register
-def reject(base, prop, value=_MISSING):
+def reject(base, prop, value=_MISSING, _env=None):
     if isinstance(base, Undefined) or base is None:
         return []
     if isinstance(base, str):
         base = [base]
     if value is _MISSING or value is None or isinstance(value, Undefined):
         return [
-            item for item in base if not _liquid_truthy(_reject_prop(item, prop))
+            item for item in base if not _liquid_truthy(_reject_prop(item, prop, _env))
         ]
     return [
-        item for item in base if not liquid_equal(_reject_prop(item, prop), value)
+        item for item in base if not liquid_equal(_reject_prop(item, prop, _env), value)
     ]
 
 
-def _reject_prop(item, prop):
+def _reject_prop(item, prop, env=None):
     if isinstance(item, str):
         return prop in item
-    return _shopify_prop(item, prop)
+    return _shopify_prop(item, prop, env)
 
 
 def _liquid_truthy(value):
@@ -197,14 +201,14 @@ def _liquid_truthy(value):
 
 
 @shopify_filter_manager.register("join")
-def shopify_join(base, separator=" ", attribute=None):
+def shopify_join(base, separator=" ", attribute=None, _env=None):
     if isinstance(base, str):
         return base
     if isinstance(base, Undefined) or base is None:
         return ""
     return separator.join(
         "" if value is None or isinstance(value, Undefined)
-        else str(_get_prop(value, attribute)) if attribute is not None
+        else str(_get_prop(value, attribute, _env)) if attribute is not None
         else str(value)
         for value in base
     )
@@ -264,6 +268,12 @@ def strip_html(base):
 @shopify_filter_manager.register
 def url_decode(base):
     return unquote_plus(base)
+
+
+for _name in ("liquid_map", "map", "sort", "where", "reject", "join"):
+    shopify_filter_manager.filters[_name] = _with_environment(
+        shopify_filter_manager.filters[_name]
+    )
 
 
 # TODO: color filters
