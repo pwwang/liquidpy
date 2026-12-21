@@ -44,10 +44,11 @@ class LiquidStandardExtension(LiquidExtension):
     def filter_stream(self, stream: "TokenStream") -> Generator:
         """Supports for liquid features"""
         for token in stream:
+            token_type = token.type
             # .size => .__len__()
-            if token.type is TOKEN_DOT:
-
-                if stream.current.test("name:size"):
+            if token_type is TOKEN_DOT:
+                current = stream.current
+                if current.type == TOKEN_NAME and current.value == "size":
                     stream.skip()  # skip 'size'
                     yield token
                     yield Token(token.lineno, "name", "__len__")
@@ -57,12 +58,12 @@ class LiquidStandardExtension(LiquidExtension):
                     yield token
 
             # turn "contains" to "is contains" to use "contains" as a test
-            elif token.test("name:contains"):
+            elif token_type == TOKEN_NAME and token.value == "contains":
                 yield Token(token.lineno, "name", "is")
                 yield token
 
             # turn forloop to loop
-            elif token.test("name:forloop"):
+            elif token_type == TOKEN_NAME and token.value == "forloop":
                 # only when we do forloop.xxx
                 if stream.current.type is TOKEN_DOT:
                     yield Token(token.lineno, "name", "loop")
@@ -70,7 +71,7 @@ class LiquidStandardExtension(LiquidExtension):
                     yield token
 
             # (a..b) => range(a, b + 1)
-            elif token.type is TOKEN_LPAREN and stream.current.type in (
+            elif token_type is TOKEN_LPAREN and stream.current.type in (
                 TOKEN_NAME,
                 TOKEN_INTEGER,
             ):

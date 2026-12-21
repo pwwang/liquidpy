@@ -37,9 +37,13 @@ class FilterColonExtension(Extension):
 
         for token in stream:
             # print(token.value, token.type)
-            if flag == 0 and token.type is TOKEN_PIPE:
-                flag = 1
-            elif token.type is TOKEN_NAME and flag == 1:
+            if flag == 0:
+                # fast path: not inside a filter argument list
+                if token.type is TOKEN_PIPE:
+                    flag = 1
+                yield token
+                continue
+            if token.type is TOKEN_NAME and flag == 1:
                 flag = 2
             elif token.type is TOKEN_COLON and flag == 2:
                 flag = 3
