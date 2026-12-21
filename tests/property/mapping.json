@@ -1,0 +1,696 @@
+{
+ "repo": "liquidpy",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_sandboxed_env_overlay",
+   "invariant": "When a Jinja environment is supplied, sandboxed=True still yields a SandboxedEnvironment that blocks unsafe attribute access while preserving parent globals, and from_env() accepts the same option.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_truncate_clamps_prefix",
+   "invariant": "Truncating a string to a length shorter than the ellipsis never emits a negated slice suffix; the result is base[:max(0, length - len(ellipsis))] + ellipsis, or base when it fits.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_get_prop_nil_propagation",
+   "invariant": "Missing keys, out-of-range sequence indices, and non-string lookup keys in attr, map, and where resolve to nil instead of raising IndexError or TypeError.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_empty_drop_hash_contract",
+   "invariant": "EmptyDrop instances are mutually equal, share one hash, and remain usable as set members and dictionary keys while preserving their falsy equality contract.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_filter_manager_update_to_env_stability",
+   "invariant": "FilterManager.update_to_env mutates the environment filter mapping in place, honors overwrite, and a repeated call is a no-op that preserves already-present filters.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_hot_filters_late_bind_swap_and_alias",
+   "invariant": "Late-bound hot filters resolve the module attribute at call time, aliases map/liquid_map share one wrapper, wrapping is idempotent, and module swaps are visible to compiled templates and revertible.",
+   "primary_fix": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "fix_commits": [
+    "e89c147bff91242278da993936eddaa8e6671dd8"
+   ],
+   "pre_fix_commit": "51bfa2c595128952426a643ec917f2bccf65f263",
+   "demonstrated": "confirmed: FAILED at pre-fix 51bfa2c595"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_value_equality_and_contains",
+   "invariant": "Shopify comparisons distinguish booleans from numbers, normalize Undefined to nil, compare mappings and lists recursively, reject nil/bool in contains, and liquid_equal on plain mappings matches Liquid value equality.",
+   "primary_fix": "9df94030b91237b04925b15a533235a2c316234f",
+   "fix_commits": [
+    "9df94030b91237b04925b15a533235a2c316234f"
+   ],
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "demonstrated": "confirmed: FAILED at pre-fix 1bb120340e"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_collection_filter_semantics",
+   "invariant": "Shopify map/where/reject/sort preserve input order, treat nil as a truthiness condition, partition rows consistently, and repeated sort is idempotent.",
+   "primary_fix": "9df94030b91237b04925b15a533235a2c316234f",
+   "fix_commits": [
+    "9df94030b91237b04925b15a533235a2c316234f"
+   ],
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "demonstrated": "confirmed: FAILED at pre-fix 1bb120340e"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_numeric_filter_semantics",
+   "invariant": "Shopify round uses half-up decimal rounding with undefined/None mapped to zero, and divided_by uses integer division only for true integer divisors and float division otherwise.",
+   "primary_fix": "9df94030b91237b04925b15a533235a2c316234f",
+   "fix_commits": [
+    "9df94030b91237b04925b15a533235a2c316234f"
+   ],
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "demonstrated": "confirmed: FAILED at pre-fix 1bb120340e"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_string_filter_semantics",
+   "invariant": "Shopify truncatewords clamps word length to at least one, lstrip/rstrip strip whitespace and treat missing values as empty strings, and truncation preserves the requested prefix.",
+   "primary_fix": "9df94030b91237b04925b15a533235a2c316234f",
+   "fix_commits": [
+    "9df94030b91237b04925b15a533235a2c316234f"
+   ],
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "demonstrated": "confirmed: FAILED at pre-fix 1bb120340e"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_shopify_hash_iteration",
+   "invariant": "Iterating a mapping in Shopify mode yields (key, value) pairs in insertion order so loops can read both pair[0] and pair[1].",
+   "primary_fix": "9df94030b91237b04925b15a533235a2c316234f",
+   "fix_commits": [
+    "9df94030b91237b04925b15a533235a2c316234f"
+   ],
+   "pre_fix_commit": "1bb120340eb1f8e3d042070783f80f0b217e31ad",
+   "demonstrated": "confirmed: FAILED at pre-fix 1bb120340e"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_indent_modifier_multiline[standard-]",
+   "invariant": "The {{* var }} indent modifier prefixes every line of a multiline value with the template's leading indentation (including none) in all modes.",
+   "primary_fix": "396345391942f77581be1041f5866320d7c4c855",
+   "fix_commits": [
+    "757b9bc7863d2ba7d149c2a79baf32406d009320",
+    "396345391942f77581be1041f5866320d7c4c855"
+   ],
+   "pre_fix_commit": "a3a101cc1128110d9828c85dcdd2f9d070c2ae98",
+   "demonstrated": "confirmed: FAILED at pre-fix a3a101cc11"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_liquid_env_argument_overlay[{{-}}]",
+   "invariant": "Liquid(template, env=env) overlays a parent Jinja environment so its delimiters, globals, and filters are honored without changing the parent environment class.",
+   "primary_fix": "eabc153c846ca39e94a48966ac05071d62df2206",
+   "fix_commits": [
+    "eabc153c846ca39e94a48966ac05071d62df2206"
+   ],
+   "pre_fix_commit": "c0e398deec9dc9afd156c2717daa806357a57d38",
+   "demonstrated": "confirmed: FAILED at pre-fix c0e398deec"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_filter_colon_state_reset",
+   "invariant": "Filter-colon parser state resets at the end of every expression, so colon filters, text literals, and dict/list literals in separate expressions compose without cross-talk.",
+   "primary_fix": "c0e398deec9dc9afd156c2717daa806357a57d38",
+   "fix_commits": [
+    "c0e398deec9dc9afd156c2717daa806357a57d38"
+   ],
+   "pre_fix_commit": "74ab6be554f2d5a8ced4305280a9d3b26bef0185",
+   "demonstrated": "confirmed: FAILED at pre-fix 74ab6be554"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_call_filter",
+   "invariant": "The wild-mode call filter is equivalent to invoking the supplied callable with positional arguments, and no-argument callables work unchanged.",
+   "primary_fix": "74ab6be554f2d5a8ced4305280a9d3b26bef0185",
+   "fix_commits": [
+    "74ab6be554f2d5a8ced4305280a9d3b26bef0185"
+   ],
+   "pre_fix_commit": "dafb358a986d7c0e7eea5665ddf15e90680384df",
+   "demonstrated": "confirmed: FAILED at pre-fix dafb358a98"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_default_filter_none",
+   "invariant": "The default filter returns its fallback exactly when the input is None or an empty string, preserving all other values.",
+   "primary_fix": "9ac12aaf1c088a4751ddca8075ca12e0302029b7",
+   "fix_commits": [
+    "9ac12aaf1c088a4751ddca8075ca12e0302029b7"
+   ],
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "demonstrated": "confirmed: FAILED at pre-fix 6c3705f7a4"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_attr_filter_dict_equivalence",
+   "invariant": "The attr filter gives identical results for dict-key and attribute access on objects, and returns nil for absent keys or attributes.",
+   "primary_fix": "9ac12aaf1c088a4751ddca8075ca12e0302029b7",
+   "fix_commits": [
+    "9ac12aaf1c088a4751ddca8075ca12e0302029b7"
+   ],
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "demonstrated": "confirmed: FAILED at pre-fix 6c3705f7a4"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_liquid_map_alias",
+   "invariant": "In wild mode liquid_map maps mapping properties while the plain map filter remains Python's builtin map over a callable, matching standard-mode map results for property extraction.",
+   "primary_fix": "9ac12aaf1c088a4751ddca8075ca12e0302029b7",
+   "fix_commits": [
+    "9ac12aaf1c088a4751ddca8075ca12e0302029b7"
+   ],
+   "pre_fix_commit": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "demonstrated": "confirmed: FAILED at pre-fix 6c3705f7a4"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_typecasting_filters_and_globals",
+   "invariant": "The int/float/str/bool filters and globals agree with each other and with Python's corresponding conversions across scalar inputs.",
+   "primary_fix": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "fix_commits": [
+    "6c3705f7a4c06d29f392d8e18f49bab0718e6de1"
+   ],
+   "pre_fix_commit": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "demonstrated": "confirmed: FAILED at pre-fix 3917729721"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_jekyll_filter_invariants",
+   "invariant": "Jekyll's array_to_sentence_string follows the one/two/many join grammar with the chosen connector, and jsonify round-trips JSON-serializable values through json.loads.",
+   "primary_fix": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "fix_commits": [
+    "6c3705f7a4c06d29f392d8e18f49bab0718e6de1"
+   ],
+   "pre_fix_commit": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "demonstrated": "confirmed: FAILED at pre-fix 3917729721"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_template_pathlib_and_absolute",
+   "invariant": "Template files supplied as pathlib.Path or as absolute path strings resolve and render identically via the loader's search paths.",
+   "primary_fix": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "fix_commits": [
+    "39177297210c2bf5496278f826d0ce124d6db69d"
+   ],
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "demonstrated": "confirmed: FAILED at pre-fix 56eee6c4cb"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_date_arithmetic",
+   "invariant": "Arithmetic on the DateTime object returned by the date filter equals integer arithmetic on the formatted timestamp using the same strftime format.",
+   "primary_fix": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "fix_commits": [
+    "39177297210c2bf5496278f826d0ce124d6db69d"
+   ],
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "demonstrated": "confirmed: FAILED at pre-fix 56eee6c4cb"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_wild_filters_as_globals",
+   "invariant": "With filters_as_globals=True, every unary standard filter is callable as a global with the same result as its pipe form, and filters still work when filters_as_globals=False.",
+   "primary_fix": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "fix_commits": [
+    "39177297210c2bf5496278f826d0ce124d6db69d"
+   ],
+   "pre_fix_commit": "56eee6c4cb1e0548655a8cb74d6424c1311740e0",
+   "demonstrated": "confirmed: FAILED at pre-fix 56eee6c4cb"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_standard_syntax_compatibility",
+   "invariant": "Standard mode translates .size, contains, forloop, and (a..b) ranges into Jinja constructs with the same results as len, membership, loop indices, and inclusive integer ranges.",
+   "primary_fix": "2a2ded522b7f1fb1fd8bd16f777c660adc445313",
+   "fix_commits": [
+    "2a2ded522b7f1fb1fd8bd16f777c660adc445313"
+   ],
+   "pre_fix_commit": "828d67d1d70de2fe6141fca161c3eb7af3478fd1",
+   "demonstrated": "confirmed: ERRORED at pre-fix 828d67d1d7"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_cycle_tag_sequence",
+   "invariant": "The cycle tag emits its argument values periodically by iteration index.",
+   "primary_fix": "7087f2b5cb4a4617f1f697aa6135202e6a45428a",
+   "fix_commits": [
+    "7087f2b5cb4a4617f1f697aa6135202e6a45428a"
+   ],
+   "pre_fix_commit": "c9a5e6d6acb97b3b1be2614a5f3f6352193e3ee7",
+   "demonstrated": "confirmed: ERRORED at pre-fix c9a5e6d6ac"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_nested_forloop_counters",
+   "invariant": "Nested for loops keep an independent forloop.index for the inner loop and restore the outer loop's index after the inner loop ends.",
+   "primary_fix": "100097a03b84e57d220478cff04691bed7d0b131",
+   "fix_commits": [
+    "100097a03b84e57d220478cff04691bed7d0b131"
+   ],
+   "pre_fix_commit": "2035fddf7cbf1c9438210dcdc4dcee4be7740daf",
+   "demonstrated": "confirmed: ERRORED at pre-fix 2035fddf7c"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_unicode_template_roundtrip",
+   "invariant": "Templates containing unicode literal text and unicode variables from string input render exactly as their source concatenation, without parsing or cursor offset corruption.",
+   "primary_fix": "b75060f9c167431ba78f5e0284e2a232bca64690",
+   "fix_commits": [
+    "a9c04f8ad401fbec437cd2a9fb7fae10833be341",
+    "b75060f9c167431ba78f5e0284e2a232bca64690"
+   ],
+   "pre_fix_commit": "4bb5ba1ccb2f0feb58ed029889eb0e1d77b477a9",
+   "demonstrated": "confirmed: ERRORED at pre-fix 4bb5ba1ccb"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_multiline_template_syntax",
+   "invariant": "Template expressions and tags can span multiple lines with the same rendered result as their single-line equivalents.",
+   "primary_fix": "fc99b2f505c7a11b1662fbcf5647f2b26ed2d720",
+   "fix_commits": [
+    "fc99b2f505c7a11b1662fbcf5647f2b26ed2d720"
+   ],
+   "pre_fix_commit": "2a2d673251dc31b62ff97bf1256368e1dd990f98",
+   "demonstrated": "confirmed: ERRORED at pre-fix 2a2d673251"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_include_extends_render",
+   "invariant": "Jinja-style include and extends work inside standard mode templates loaded from a search path, concatenating included content and overriding parent blocks.",
+   "primary_fix": "c9a5e6d6acb97b3b1be2614a5f3f6352193e3ee7",
+   "fix_commits": [
+    "c9a5e6d6acb97b3b1be2614a5f3f6352193e3ee7"
+   ],
+   "pre_fix_commit": "aa0e9afc411dfdf2d826d0355cb5c29d17709038",
+   "demonstrated": "confirmed: ERRORED at pre-fix aa0e9afc41"
+  },
+  {
+   "nodeid": "tests/property/test_property_fixes.py::test_extends_rerender_idempotent",
+   "invariant": "Rendering the same extends-derived Liquid template repeatedly is idempotent and yields the same result each time.",
+   "primary_fix": "a9b3fc57f8f76914bb793b2509da5863eff3f148",
+   "fix_commits": [
+    "a9b3fc57f8f76914bb793b2509da5863eff3f148"
+   ],
+   "pre_fix_commit": "b014b318ae48411f8c0af68e042eb56b83d3c7cb",
+   "demonstrated": "confirmed: ERRORED at pre-fix b014b318ae"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "dedafd837c0629eae64a67068082bf05e37a58a8",
+   "date": "2026-12-01",
+   "subject": "0.10.2 (#66)",
+   "module": "liquid/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release/version bump and changelog only - only modifies liquid/__init__.py __version__; no runtime behaviour change"
+  },
+  {
+   "sha": "e89c147bff91242278da993936eddaa8e6671dd8",
+   "date": "2026-12-01",
+   "subject": "fix: honour sandboxed with env, clamp truncate, and late-bind hot filters (#65)",
+   "module": "liquid/filters/standard.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_sandboxed_env_overlay",
+   "reason": null
+  },
+  {
+   "sha": "9df94030b91237b04925b15a533235a2c316234f",
+   "date": "2026-11-19",
+   "subject": "fix: align Shopify mode with Golden Liquid semantics (#64)",
+   "module": "liquid/filters/shopify.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_shopify_value_equality_and_contains",
+   "reason": null
+  },
+  {
+   "sha": "3b3be0766a5d9f4491793e7b929d7ee2243ed99c",
+   "date": "2026-08-10",
+   "subject": "fix: update python-frontmatter dependency for Python 3.9 compatibility",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging/dependency metadata only (python-frontmatter pin for Python 3.9) - no runtime change"
+  },
+  {
+   "sha": "805ab42de2eb0d08691132b0ec01f09f8bb96192",
+   "date": "2026-04-15",
+   "subject": "style: fix type annotation issues",
+   "module": "liquid/liquid.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "396345391942f77581be1041f5866320d7c4c855",
+   "date": "2025-10-20",
+   "subject": "fix: fix for \"{{*\" when there is no leading white spaces",
+   "module": "liquid/exts/ext.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_indent_modifier_multiline[standard-]",
+   "reason": null
+  },
+  {
+   "sha": "de74992febbaddb8f7edebc0ca944e6d5c842b85",
+   "date": "2025-03-07",
+   "subject": "fix: update playground to use pyscript 2024.1.1",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (playground HTML/config)"
+  },
+  {
+   "sha": "e3b1d80eecf698ce065040bf8512d2ef3258eb66",
+   "date": "2025-01-15",
+   "subject": "ci: fix jinja2 variable reference in codacy coverage reporter condition",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only"
+  },
+  {
+   "sha": "c69064a4bdd0e775f9b224978d89f0dc5670338f",
+   "date": "2025-01-15",
+   "subject": "ci: fix variable name formatting in pytest results upload step",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only"
+  },
+  {
+   "sha": "0d113ae892857f88e647e18dd488f2928f1392bd",
+   "date": "2024-11-22",
+   "subject": "style: fix code styles in tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only (code style in tests)"
+  },
+  {
+   "sha": "757b9bc7863d2ba7d149c2a79baf32406d009320",
+   "date": "2023-06-04",
+   "subject": "0.8.1 (#54)",
+   "module": "liquid/exts/ext.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_indent_modifier_multiline[standard-]",
+   "reason": null
+  },
+  {
+   "sha": "5cd52107bcc70da5b211c261bd088d0a7d7437c3",
+   "date": "2023-03-22",
+   "subject": "\ud83d\udcdd Fix badges in README.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "eabc153c846ca39e94a48966ac05071d62df2206",
+   "date": "2023-03-22",
+   "subject": "Dev (#53)",
+   "module": "liquid/liquid.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_liquid_env_argument_overlay[{{-}}]",
+   "reason": null
+  },
+  {
+   "sha": "c0e398deec9dc9afd156c2717daa806357a57d38",
+   "date": "2022-10-27",
+   "subject": "0.7.6 (#51)",
+   "module": "liquid/exts/filter_colon.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_filter_colon_state_reset",
+   "reason": null
+  },
+  {
+   "sha": "74ab6be554f2d5a8ced4305280a9d3b26bef0185",
+   "date": "2022-05-23",
+   "subject": "\ud83d\udd16 0.7.5 (#49)",
+   "module": "liquid/filters/wild.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_wild_call_filter",
+   "reason": null
+  },
+  {
+   "sha": "dafb358a986d7c0e7eea5665ddf15e90680384df",
+   "date": "2022-05-03",
+   "subject": "0.7.4 (#48)",
+   "module": "liquid/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release/version bump and tests/dependency pin only for #47 - no library runtime code change"
+  },
+  {
+   "sha": "9ac12aaf1c088a4751ddca8075ca12e0302029b7",
+   "date": "2021-12-06",
+   "subject": "0.7.3 (#43)",
+   "module": "liquid/filters/standard.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_default_filter_none",
+   "reason": null
+  },
+  {
+   "sha": "6c3705f7a4c06d29f392d8e18f49bab0718e6de1",
+   "date": "2021-10-19",
+   "subject": "0.7.2 (#41)",
+   "module": "liquid/filters/standard.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_typecasting_filters_and_globals",
+   "reason": null
+  },
+  {
+   "sha": "39177297210c2bf5496278f826d0ce124d6db69d",
+   "date": "2021-10-05",
+   "subject": "0.7.1 (#39)",
+   "module": "liquid/liquid.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_template_pathlib_and_absolute",
+   "reason": null
+  },
+  {
+   "sha": "9cb54ca5d88e5902ffdc731448eade78dbd818c2",
+   "date": "2021-08-28",
+   "subject": "Fix build CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only"
+  },
+  {
+   "sha": "bf84d631a2ecab0c020ba883bf2a09042715f772",
+   "date": "2020-12-05",
+   "subject": "Pump to 0.6.3 (#31)",
+   "module": "liquid/python/tags/transformer.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy python mode and old renderer removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "a9b3fc57f8f76914bb793b2509da5863eff3f148",
+   "date": "2020-10-02",
+   "subject": "Fix #29: extends re-rendering error.",
+   "module": "liquid/tags/tag_extends.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_extends_rerender_idempotent",
+   "reason": null
+  },
+  {
+   "sha": "e1d071d8be28d948814bcccce0f516ac3a9d5bb3",
+   "date": "2020-09-30",
+   "subject": "Fix emptydrop for variable segment in python mode",
+   "module": "liquid/python/tags/transformer.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy python mode removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "801aa1d5ffcb41bf4b06567b9ef9f8343fc84b66",
+   "date": "2020-09-30",
+   "subject": "Fix use of LiquidPython; add getitem filter for python mode;",
+   "module": "liquid/python/filters.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy python mode removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "2a2ded522b7f1fb1fd8bd16f777c660adc445313",
+   "date": "2020-09-27",
+   "subject": "Make it compatible with standard liquid (#28)",
+   "module": "liquid/liquid.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_standard_syntax_compatibility",
+   "reason": null
+  },
+  {
+   "sha": "f9581d6e168f096d17b41e93789016b21ea59413",
+   "date": "2020-06-06",
+   "subject": "Update docs to fix #21",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "24f28ed81772bf5a5f0aaf3fbf9d8febb9265f98",
+   "date": "2020-04-20",
+   "subject": "Createtag (#20)",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy node registration/parser API removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "fb1b3244cf27acfa3988706c632d70f8ff72c260",
+   "date": "2020-01-09",
+   "subject": "Implement #13 (#14)",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy ternary modifier/parser removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "abaa5878bf55461e909328833954f35029c75ad9",
+   "date": "2019-11-21",
+   "subject": "Implement #11, pump to 0.3.0 (#12)",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy ternary/parser module removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "b75060f9c167431ba78f5e0284e2a232bca64690",
+   "date": "2019-11-14",
+   "subject": "Fix parsing errors when unicode in a template loaded from text",
+   "module": "liquid/stream.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_unicode_template_roundtrip",
+   "reason": null
+  },
+  {
+   "sha": "4323fa6007861a1ef9a7c98ef846a27c441bf686",
+   "date": "2019-11-08",
+   "subject": "Fix #9",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests/fixtures only - no library runtime change"
+  },
+  {
+   "sha": "a9c04f8ad401fbec437cd2a9fb7fae10833be341",
+   "date": "2019-11-08",
+   "subject": "Fix unicode in template causing wrong length of read(1)",
+   "module": "liquid/stream.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_unicode_template_roundtrip",
+   "reason": null
+  },
+  {
+   "sha": "5f78daccf12872997c186630d229bb6bc64bc211",
+   "date": "2019-10-31",
+   "subject": "Fix a bug in stream.until not returning the matching_candicates when next char is bracket or quote",
+   "module": "liquid/stream.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy stream parser removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "100097a03b84e57d220478cff04691bed7d0b131",
+   "date": "2019-10-31",
+   "subject": "Fix forloop in nested for #7 and compiled source not showing when called in python console.",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_nested_forloop_counters",
+   "reason": null
+  },
+  {
+   "sha": "818993d89296dca1027d8e2e0cc4b2baca8acfa1",
+   "date": "2019-10-31",
+   "subject": "Fix tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - no library runtime change"
+  },
+  {
+   "sha": "7087f2b5cb4a4617f1f697aa6135202e6a45428a",
+   "date": "2019-10-31",
+   "subject": "Implement cycle #5",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_cycle_tag_sequence",
+   "reason": null
+  },
+  {
+   "sha": "c9a5e6d6acb97b3b1be2614a5f3f6352193e3ee7",
+   "date": "2019-10-31",
+   "subject": "Implement include/extends #4, #5",
+   "module": "liquid/parser.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_include_extends_render",
+   "reason": null
+  },
+  {
+   "sha": "5142d3ebd9e89b966833463fe14b94f5ac01520e",
+   "date": "2019-10-28",
+   "subject": "Fix styles",
+   "module": "liquid/nodes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "fc99b2f505c7a11b1662fbcf5647f2b26ed2d720",
+   "date": "2019-10-28",
+   "subject": "Rewrote project with major changes: multiple-line support #1; support forloop object #2; remove & modifier; compond tags",
+   "module": "liquid/parser.py",
+   "kind": "code",
+   "test": "tests/property/test_property_fixes.py::test_multiline_template_syntax",
+   "reason": null
+  },
+  {
+   "sha": "3322471a6319a127b8f0d77711778284aa2e482d",
+   "date": "2018-12-31",
+   "subject": "Fix a token parse bug; also print previous exceptions.",
+   "module": "liquid/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy token parser/exception handling removed in 2a2ded5 - no current runtime surface"
+  },
+  {
+   "sha": "0ef7adee430191fc5ca32857abf4f08b0a8a7b6c",
+   "date": "2018-09-26",
+   "subject": "Fix debug link in readme",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "5ea2ea01e049a0a56be755368ca50eb03b2aeeda",
+   "date": "2018-09-18",
+   "subject": "Fix tests.",
+   "module": "liquid/builder.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy builder/exception architecture removed - no current runtime surface"
+  },
+  {
+   "sha": "4dcef5da5e29c255d585c642a57c2663b4a99c09",
+   "date": "2018-09-18",
+   "subject": "Fix tests.",
+   "module": "liquid/filters.py",
+   "kind": "code",
+   "test": null,
+   "reason": "legacy filters module removed in 2a2ded5 and test-only fix - no current runtime surface"
+  }
+ ]
+}
