@@ -3,7 +3,9 @@ import re
 import math
 import html
 from datetime import datetime
+from functools import wraps
 
+from jinja2 import Undefined, pass_environment
 from jinja2.filters import FILTERS
 
 from .manager import FilterManager
@@ -92,7 +94,7 @@ class EmptyDrop:
         return False
 
 
-def _get_prop(obj, prop):
+def _get_prop(obj, prop, env=None):
     """Get the property of the object, allow via getitem.
 
     A missing key, an out-of-range index or an attribute that getattr()
@@ -102,12 +104,26 @@ def _get_prop(obj, prop):
     try:
         return obj[prop]
     except (TypeError, KeyError, IndexError):
+        if env is not None and env.sandboxed:
+            if not isinstance(prop, str):
+                return None
+            value = env.getattr(obj, prop)
+            return None if isinstance(value, Undefined) else value
         try:
             return getattr(obj, prop)
         except (AttributeError, TypeError):
             # TypeError: getattr() rejects a non-string name, such as one that
             # was only usable as a sequence index.
             return None
+
+
+def _with_environment(func):
+    @pass_environment
+    @wraps(func)
+    def wrapper(env, *args, **kwargs):
+        return func(*args, _env=env, **kwargs)
+
+    return wrapper
 
 
 # Jinja comes with thses filters
@@ -362,22 +378,22 @@ def url_encode(base):
 
 
 @standard_filter_manager.register
-def where(base, prop, value):
+def where(base, prop, value, _env=None):
     """Query a list of objects with a given property value"""
-    ret = [bas for bas in base if _get_prop(bas, prop) == value]
+    ret = [bas for bas in base if _get_prop(bas, prop, _env) == value]
     return ret or EmptyDrop()
 
 
 @standard_filter_manager.register(["liquid_map", "map"])
-def liquid_map(base, prop):
+def liquid_map(base, prop, _env=None):
     """Map a property to a list of objects"""
-    return [_get_prop(bas, prop) for bas in base]
+    return [_get_prop(bas, prop, _env) for bas in base]
 
 
 @standard_filter_manager.register
-def attr(base, prop):
+def attr(base, prop, _env=None):
     """Similar as `__getattr__()` but also works like `__getitem__()"""
-    return _get_prop(base, prop)
+    return _get_prop(base, prop, _env)
 
 
 # @standard_filter_manager.register
@@ -415,6 +431,11 @@ def compact(base):
 standard_filter_manager.late_bind(
     ["strip_html", "url_encode", "where", "liquid_map", "map", "sort", "uniq"]
 )
+for _name in ("attr", "where", "liquid_map"):
+    standard_filter_manager.filters[_name] = _with_environment(
+        standard_filter_manager.filters[_name]
+    )
+standard_filter_manager.filters["map"] = standard_filter_manager.filters["liquid_map"]
 
 
 @standard_filter_manager.register

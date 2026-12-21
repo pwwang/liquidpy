@@ -46,6 +46,7 @@ class Liquid:
             untrusted templates. If False, the template will be rendered in a
             normal environment, which allows access to all features of the
             template. This is useful for trusted templates. Default is False.
+            Wild mode cannot be used with a sandbox.
         **kwargs: Other arguments for an jinja Environment construction and
             configurations for extensions
     """
@@ -83,6 +84,8 @@ class Liquid:
             from_file = FROM_FILE
         if mode is None:
             mode = MODE
+        if mode == "wild" and (sandboxed or (env is not None and env.sandboxed)):
+            raise ValueError("wild mode cannot be used with a sandboxed environment")
         if filter_with_colon is None:
             filter_with_colon = FILTER_WITH_COLON
         if search_paths is None:
