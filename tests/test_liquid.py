@@ -145,6 +145,11 @@ def test_sandboxed_filters_preserve_immutable_and_format_policies(set_default_st
     assert tpl.render(items=[[1]], value="{0.__class__}") == "None|"
 
 
+def test_sandboxed_filter_out_of_range_index(set_default_standard):
+    tpl = Liquid("{{ xs | attr(5) }}", from_file=False, sandboxed=True)
+    assert tpl.render(xs=[1, 2]) == "None"
+
+
 @pytest.mark.parametrize("kwargs", [
     {"sandboxed": True},
     {"env": SandboxedEnvironment()},
