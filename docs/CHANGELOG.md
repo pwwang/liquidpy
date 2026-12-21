@@ -1,5 +1,9 @@
 # Change Log
 
+## 0.10.4
+
+- fix: enforce sandbox policies in property filters (#72)
+
 ## 0.10.3
 
 - chore: add optimization baseline harness
