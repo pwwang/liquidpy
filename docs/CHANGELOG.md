@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.10.3
+
+- chore: add optimization baseline harness
+- chore: record optimization baseline metrics
+- perf: cache preprocess regexes and trim per-call extension/render overhead
+- fix: drop unreachable shopify guards in the render helpers
+
 ## 0.10.2
 
 - fix: `sandboxed=True` was ignored when `env=` was also passed, so untrusted templates rendered unsandboxed
