@@ -221,9 +221,11 @@ class Liquid:
         )
 
     def _shopify_args(self, args, kwargs):
-        """Convert the render context for shopify mode (no-op otherwise)."""
-        if not self._shopify:
-            return args, kwargs
+        """Convert the render context for shopify mode.
+
+        Only called when `self._shopify` is true; render() checks the flag
+        before calling, so there is no non-shopify path to guard here.
+        """
         from .exts.shopify import shopify_context
 
         return (
@@ -254,9 +256,10 @@ class Liquid:
         return out
 
     def _restore_carriage_returns(self, out):
-        """Put real CRs back; shopify mode encodes them to survive parsing."""
-        if not self._shopify:
-            return out
+        """Put real CRs back; shopify mode encodes them to survive parsing.
+
+        Only called when `self._shopify` is true.
+        """
         from .exts.shopify import CARRIAGE_RETURN
 
         return out.replace(CARRIAGE_RETURN, "\r")
